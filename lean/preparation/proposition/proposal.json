@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(m,n)=\\left\\lfloor\\frac{2mn+m+n-2}{2}\\right\\rfloor$ for integers $m\\ge n\\ge 1$. OEIS A140869 is the sequence obtained by reading this triangle row by row.",
+      "id": "triangle-definition",
+      "lean_fragment": "∃ m n : ℕ, 1 ≤ n ∧ n ≤ m ∧\n      (2 * m * n + m + n - 2) / 2 = h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vincenzo Librandi conjectured that for every nonnegative integer $h$ that does not occur in the sequence, $4h+5$ is prime. Equivalently, if $h\\ne T(m,n)$ for all integers $m\\ge n\\ge 1$, then $4h+5$ is prime.",
+      "id": "complement-primality",
+      "lean_fragment": "  ∀ h : ℕ,\n    ¬ (∃ m n : ℕ, 1 ≤ n ∧ n ≤ m ∧\n      (2 * m * n + m + n - 2) / 2 = h) →\n    Nat.Prime (4 * h + 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The triangle coordinates satisfy $m\\ge n\\ge 1$, and $h\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$. Membership means equality with at least one triangle entry.",
+      "id": "domains-and-membership",
+      "lean_fragment": "  ∀ h : ℕ,\n    ¬ (∃ m n : ℕ, 1 ≤ n ∧ n ≤ m ∧\n      (2 * m * n + m + n - 2) / 2 = h)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78b63a82df2915ee9ca41237bbf64ee1fa31383c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the full implication using natural-number indices, floor division, the negation of triangle membership, and the standard primality predicate.",
+      "credit": "Vincenzo Librandi posed the conjecture in the first COMMENTS paragraph of OEIS A140869 on November 18, 2012. Trureturing later proved the full natural-number statement in librandi_a140869 at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "Reading the triangle by rows gives OEIS A140869. Omissions from the sequence give a sufficient condition for primality among the integers of the form four times h plus five.",
+      "statement": "Let $T(m,n)=\\left\\lfloor\\frac{2mn+m+n-2}{2}\\right\\rfloor$ for integers $m\\ge n\\ge 1$. OEIS A140869 is the sequence obtained by reading this triangle row by row.\n\nVincenzo Librandi conjectured that for every nonnegative integer $h$ that does not occur in the sequence, $4h+5$ is prime. Equivalently, if $h\\ne T(m,n)$ for all integers $m\\ge n\\ge 1$, then $4h+5$ is prime.",
+      "title": "Librandi’s triangle-complement primality conjecture for OEIS A140869"
+    },
+    "zh": {
+      "contribution": "Lean 目标用自然数下标、向下取整的除法、三角形成员关系的否定和素数谓词写出完整的单向蕴含。",
+      "credit": "Vincenzo Librandi 于 2012 年 11 月 18 日在 OEIS A140869 的 COMMENTS 首段提出猜想。Trureturing 后来在提交 5c944556f920f3b2806b458e82866ad0544e7b5b 的 librandi_a140869 中证明了整个自然数命题。",
+      "motivation": "将三角形逐行读取即得 OEIS A140869。若某个非负整数未出现在数列中，就可据此判定它的四倍加五为素数。",
+      "statement": "对整数 $m\\ge n\\ge 1$，定义 $T(m,n)=\\left\\lfloor\\frac{2mn+m+n-2}{2}\\right\\rfloor$。OEIS A140869 是将该三角形逐行读取得到的数列。\n\nVincenzo Librandi 猜想，对每个未在数列中出现的非负整数 $h$，$4h+5$ 都是素数。等价地，若对所有整数 $m\\ge n\\ge 1$ 都有 $h\\ne T(m,n)$，则 $4h+5$ 是素数。",
+      "title": "Librandi 关于 OEIS A140869 三角形缺项的素数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150859-8CCD-LibrandiA140869TriangleComplementPrimality",
+  "review_scope": {
+    "boundary_cases": "The smallest indices are m and n both one, for which the entry is one. Equality of indices is admitted, and the bound h at zero includes the omitted value zero.",
+    "correspondence": {
+      "conclusion": "The consequent is Nat.Prime of four times h plus five. The Lean arrow runs from omission in the triangle to primality, preserving the original direction.",
+      "correspondence": "Row-by-row listing enumerates every pair with m at least n at least one. Equality to an enumerated value is exactly the inner existential, so omission is its negation.",
+      "definitions": "The positive ordered indices make the numerator at least two, so natural subtraction agrees with ordinary subtraction. Natural division by two implements the required floor.",
+      "hypotheses": "For the chosen natural number h, the antecedent denies the existence of any ordered positive triangle coordinates whose evaluated entry equals h.",
+      "reviewer": "site-review-6GcrnNzC34ywcG9hDdau87Yqij6ZRSz9YdhqRpM7W9E",
+      "scope": "The target covers the sole independent conjecture in the archived entry. The column identifications and cross-references describe sequences. The cited Trureturing theorem concerns the same complete implication.",
+      "source_statement": "OEIS A140869 NAME defines the triangular sequence. The first COMMENTS paragraph gives Librandi’s dated implication from a missing value to primality. The frozen original statement preserves both parts."
+    },
+    "dependencies": "The frozen target uses Mathlib natural numbers, arithmetic and Nat.Prime. Its proposition has a separate proof via the fixed Trureturing declaration after unfolding the triangle definition and its membership predicate.",
+    "domains": "The domain for h is the nonnegative integers, as stated in the frozen text. The integer indices satisfying m at least n at least one are represented exactly by the two guarded natural coordinates.",
+    "nonvacuity": "Every permitted pair gives an entry of at least one, so zero satisfies the antecedent and leads to the prime five. The value one occurs at the first entry.",
+    "preparer": "site-publication-78b63a82df2915ee9ca41237bbf64ee1fa31383c",
+    "reviewer": "site-review-6GcrnNzC34ywcG9hDdau87Yqij6ZRSz9YdhqRpM7W9E",
+    "source_sha256": "a7948d13f18d9c101529b34a079ce931a8bb3e688c0e053422f93bd3eb0065b0",
+    "target_digest": "021e3c96401f6809f3d91a8a84509b124a824d4438286143b18e5ea3ea8649c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincenzo Librandi"
+    ],
+    "locator": "OEIS A140869, NAME (%N) defines the triangle. COMMENTS (%C), first paragraph, dated November 18, 2012, states “Conjecture: If h does not belong to the sequence, then 4*h+5 is prime.”",
+    "path": "README.md",
+    "prior_credit": "Vincenzo Librandi posed the conjecture in OEIS A140869 on November 18, 2012. TrureTuring later proved its full natural-number statement in librandi_a140869 at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "78b63a82df2915ee9ca41237bbf64ee1fa31383c",
+    "sha256": "a7948d13f18d9c101529b34a079ce931a8bb3e688c0e053422f93bd3eb0065b0"
+  },
+  "source_digest": "a7948d13f18d9c101529b34a079ce931a8bb3e688c0e053422f93bd3eb0065b0",
+  "sources": {
+    "README.md": {
+      "sha256": "a7948d13f18d9c101529b34a079ce931a8bb3e688c0e053422f93bd3eb0065b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ h : ℕ,\n    ¬ (∃ m n : ℕ, 1 ≤ n ∧ n ≤ m ∧\n      (2 * m * n + m + n - 2) / 2 = h) →\n    Nat.Prime (4 * h + 5)\n",
+    "state": "preparing",
+    "target_digest": "021e3c96401f6809f3d91a8a84509b124a824d4438286143b18e5ea3ea8649c4"
+  },
+  "target_id": "proposition"
+}

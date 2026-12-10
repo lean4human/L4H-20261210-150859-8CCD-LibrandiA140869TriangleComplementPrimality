@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first diagonal pair the numerator is two and the entry is one. At m equal to two and n equal to one, division floors five halves to two.",
+      "clause": "triangle-definition",
+      "conclusion": "The equality to h represents an occurrence among the listed entries. Reading the rows in order enumerates the same values as these witnesses.",
+      "definitions": "The Lean arithmetic expression is the floor of the OEIS numerator divided by two. On the allowed coordinates, natural subtraction agrees with the source numerator.",
+      "dependencies": "The clause depends on natural multiplication, addition, subtraction, division and order. The two coordinate bounds supply the domain on which these operations implement the source formula.",
+      "hypotheses": "The checks 1 ≤ n and n ≤ m together implement the inclusive ordering m ≥ n ≥ 1 printed in the source and frozen manuscript.",
+      "nonvacuity": "The pair m equal to one and n equal to one satisfies both index bounds and witnesses an entry of value one.",
+      "quantifiers": "The existential ranges over all pairs of natural coordinates. Its two bounds select every integer pair in the source triangle.",
+      "scope_and_credit": "The definition comes from the NAME field of Vincenzo Librandi’s OEIS A140869. This clause identifies the triangular sequence used in his conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binder includes h equal to zero and the occurrence check admits diagonal coordinates, including the first entry at m and n equal to one.",
+      "clause": "complement-primality",
+      "conclusion": "The arrow concludes Nat.Prime (4 * h + 5) from the absence of h, matching the prime-valued expression in the first OEIS COMMENTS paragraph.",
+      "definitions": "The absence of h is defined using value equality with a floor-divided triangle entry, exactly as in the frozen first paragraph and the OEIS NAME field.",
+      "dependencies": "Mathlib supplies natural arithmetic and Nat.Prime. Unfolding T and InTriangle in the fixed Trureturing declaration gives the identical proposition for the separate proof.",
+      "hypotheses": "The proof obligation assumes h is absent from the entire sequence. The inner existential accounts for every positive pair with n at most m.",
+      "nonvacuity": "Zero is absent because all permitted entries are positive. At that value the implication requires five to be prime.",
+      "quantifiers": "The universal Lean binder ranges over all natural h. The negated existential for each h is equivalent to inequality against every allowed pair in the manuscript.",
+      "scope_and_credit": "Vincenzo Librandi’s November 18, 2012 conjecture is the complete scope. Trureturing’s fixed librandi_a140869 proves that implication and the saved citation records prior-solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural-number binder includes zero, while the triangle coordinates start at one. The weak comparisons include all positive diagonal entries.",
+      "clause": "domains-and-membership",
+      "conclusion": "The clause fixes the scope of omission. Under that condition the proposition requires primality of four times the chosen h plus five.",
+      "definitions": "The manuscript defines membership by equality to at least one triangle entry. The existential conjunction states exactly that value-based condition.",
+      "dependencies": "The domain correspondence uses the ordinary natural-number order and the fact that the guarded numerator is at least two, so its natural quotient is at least one.",
+      "hypotheses": "Positive coordinates are enforced by 1 ≤ n and n ≤ m. The prime implication applies when that membership predicate is false for the chosen natural h.",
+      "nonvacuity": "Membership holds for h equal to one via the first triangle entry. It fails for h equal to zero because the guarded formula has value at least one.",
+      "quantifiers": "The outer natural binder restricts h to zero and the positive integers. The coordinates are natural existential witnesses inside the membership condition.",
+      "scope_and_credit": "The frozen assumptions make explicit the natural-number interpretation of Librandi’s OEIS conjecture. The fixed Trureturing declaration uses these same domains and bounds.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48db49e4f8e601a07b69fc8d70e81b30fb102b53a6bd6a11fbfb4c782be7ddfe",
+  "repository": "lean4human/L4H-20261210-150859-8CCD-LibrandiA140869TriangleComplementPrimality",
+  "reviewer_operation": "site-review-6GcrnNzC34ywcG9hDdau87Yqij6ZRSz9YdhqRpM7W9E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README reproduces the OEIS NAME definition and the implication in the first COMMENTS paragraph, dated November 18, 2012. The definitions and assumptions paragraph supplies the natural domain for h and the value-based meaning of membership. The single Lean proposition covers the entry formula, all index bounds, every nonnegative h, the failure of sequence membership, and primality of 4h+5 in the stated direction. The rest of the OEIS entry gives columns, examples, programs and cross-references. Its full conjecture was later proved by the fixed Trureturing theorem librandi_a140869, whose saved citation is marked prior-solution.",
+  "source_digest": "a7948d13f18d9c101529b34a079ce931a8bb3e688c0e053422f93bd3eb0065b0",
+  "target_id": "proposition"
+}
