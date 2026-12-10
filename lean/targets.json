@@ -24,6 +24,30 @@
           "value": "这一猜想通过三角整数数列的缺项给出判定 $4h+5$ 为素数的充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest indices are m and n both one, for which the entry is one. Equality of indices is admitted, and the bound h at zero includes the omitted value zero.",
+        "correspondence": {
+          "conclusion": "The consequent is Nat.Prime of four times h plus five. The Lean arrow runs from omission in the triangle to primality, preserving the original direction.",
+          "correspondence": "Row-by-row listing enumerates every pair with m at least n at least one. Equality to an enumerated value is exactly the inner existential, so omission is its negation.",
+          "definitions": "The positive ordered indices make the numerator at least two, so natural subtraction agrees with ordinary subtraction. Natural division by two implements the required floor.",
+          "hypotheses": "For the chosen natural number h, the antecedent denies the existence of any ordered positive triangle coordinates whose evaluated entry equals h.",
+          "reviewer": "site-review-6GcrnNzC34ywcG9hDdau87Yqij6ZRSz9YdhqRpM7W9E",
+          "scope": "The target covers the sole independent conjecture in the archived entry. The column identifications and cross-references describe sequences. The cited Trureturing theorem concerns the same complete implication.",
+          "source_statement": "OEIS A140869 NAME defines the triangular sequence. The first COMMENTS paragraph gives Librandi’s dated implication from a missing value to primality. The frozen original statement preserves both parts."
+        },
+        "dependencies": "The frozen target uses Mathlib natural numbers, arithmetic and Nat.Prime. Its proposition has a separate proof via the fixed Trureturing declaration after unfolding the triangle definition and its membership predicate.",
+        "domains": "The domain for h is the nonnegative integers, as stated in the frozen text. The integer indices satisfying m at least n at least one are represented exactly by the two guarded natural coordinates.",
+        "evidence": {
+          "audit_sha256": "2aaaca4ee0e5fbbf1ebf7527d021a82bad283aba7c5b4cbab794440a26c6ed5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "48db49e4f8e601a07b69fc8d70e81b30fb102b53a6bd6a11fbfb4c782be7ddfe"
+        },
+        "nonvacuity": "Every permitted pair gives an entry of at least one, so zero satisfies the antecedent and leads to the prime five. The value one occurs at the first entry.",
+        "preparer": "site-publication-78b63a82df2915ee9ca41237bbf64ee1fa31383c",
+        "reviewer": "site-review-6GcrnNzC34ywcG9hDdau87Yqij6ZRSz9YdhqRpM7W9E",
+        "source_sha256": "a7948d13f18d9c101529b34a079ce931a8bb3e688c0e053422f93bd3eb0065b0",
+        "target_digest": "021e3c96401f6809f3d91a8a84509b124a824d4438286143b18e5ea3ea8649c4"
+      },
       "source": {
         "authors": [
           "Vincenzo Librandi"
@@ -34,7 +58,7 @@
         "revision": "78b63a82df2915ee9ca41237bbf64ee1fa31383c",
         "sha256": "a7948d13f18d9c101529b34a079ce931a8bb3e688c0e053422f93bd3eb0065b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "021e3c96401f6809f3d91a8a84509b124a824d4438286143b18e5ea3ea8649c4"
     }
   }
